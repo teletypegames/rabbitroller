@@ -1,0 +1,38 @@
+{
+  "frames": {
+    "rabbit_f2 0.aseprite": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 221,
+        "h": 151
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 221,
+        "h": 151
+      },
+      "sourceSize": {
+        "w": 221,
+        "h": 151
+      },
+      "duration": 100
+    }
+  },
+  "meta": {
+    "app": "WarpEngine Paint",
+    "version": "1",
+    "image": "rabbit_f2.png",
+    "format": "I8",
+    "size": {
+      "w": 221,
+      "h": 151
+    },
+    "scale": "1",
+    "frameTags": [],
+    "layers": []
+  }
+}

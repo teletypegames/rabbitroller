@@ -2,9 +2,9 @@
 # -----------------------------------------------------------------------------
 # build.sh — produces in a single step everything in the dist/ folder that the
 # Makefile (export + ci-upload) would scp up: the HTML/WASM zip and the
-# metadata.json. It does NOT perform the upload itself.
+# we.metadata.json. It does NOT perform the upload itself.
 #
-#   ./build.sh            # version from metadata.json (1.0.0)
+#   ./build.sh            # version from we.metadata.json (1.0.0)
 #   ./build.sh 1.2.3      # override version via argument
 # -----------------------------------------------------------------------------
 set -euo pipefail
@@ -16,13 +16,13 @@ DIST_DIR="dist"
 WASM_NAME="game.wasm"
 INDEX_HTML_URL="https://git.teletypegames.org/tools/ebitengine-tools/raw/branch/master/web/index.html"
 
-# --- determine version (arg > metadata.json) --------------------------------
+# --- determine version (arg > we.metadata.json) --------------------------------
 if [ "${1:-}" != "" ]; then
 	VERSION="$1"
-elif command -v jq >/dev/null 2>&1 && [ -f metadata.json ]; then
-	VERSION="$(jq -r '.version' metadata.json)"
+elif command -v jq >/dev/null 2>&1 && [ -f we.metadata.json ]; then
+	VERSION="$(jq -r '.version' we.metadata.json)"
 else
-	echo "ERROR: no version (pass an argument, or install jq to read metadata.json)" >&2
+	echo "ERROR: no version (pass an argument, or install jq to read we.metadata.json)" >&2
 	exit 1
 fi
 echo "==> Version: $VERSION"
@@ -60,9 +60,9 @@ zip -j -r "$DIST_DIR/$ZIP_NAME" \
 	"$DIST_DIR/wasm_exec.js" \
 	"$DIST_DIR/index.html" >/dev/null
 
-# --- metadata.json with the upload name -------------------------------------
-echo "==> metadata.json -> $DIST_DIR/$META_DST"
-cp metadata.json "$DIST_DIR/$META_DST"
+# --- we.metadata.json with the upload name -------------------------------------
+echo "==> we.metadata.json -> $DIST_DIR/$META_DST"
+cp we.metadata.json "$DIST_DIR/$META_DST"
 
 # --- clean up intermediate files (the zip already contains them) ------------
 rm -f "$DIST_DIR/$WASM_NAME" "$DIST_DIR/wasm_exec.js" "$DIST_DIR/index.html"

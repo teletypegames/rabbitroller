@@ -1,0 +1,19 @@
+{
+  "colors": {
+    "c64": {}
+  },
+  "exports": {
+    "assets_src/rabbit_f0.aseprite": {
+      "path": "assets/rabbit_f0.png"
+    },
+    "assets_src/rabbit_f1.aseprite": {
+      "path": "assets/rabbit_f1.png"
+    },
+    "assets_src/rabbit_f2.aseprite": {
+      "path": "assets/rabbit_f2.png"
+    },
+    "assets_src/rabbit_f3.aseprite": {
+      "path": "assets/rabbit_f3.png"
+    }
+  }
+}

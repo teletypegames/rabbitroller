@@ -1,5 +1,6 @@
 .claude
 .local
-.vscode
+.vscode/*
+!.vscode/tasks.json
 dist
 rabbitroller

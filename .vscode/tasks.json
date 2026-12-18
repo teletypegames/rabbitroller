@@ -1,0 +1,42 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "build",
+      "detail": "Builds the native binary into bin/",
+      "type": "warpengine",
+      "target": "build",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    },
+    {
+      "label": "web",
+      "detail": "Builds the WebAssembly version with its page into dist/",
+      "type": "warpengine",
+      "target": "web"
+    },
+    {
+      "label": "run (native)",
+      "detail": "Builds and runs the game on this computer: needs Go here, does not run in the dev container",
+      "type": "warpengine",
+      "target": "run",
+      "host": true
+    },
+    {
+      "label": "dev image",
+      "detail": "Builds the dev container image locally from .devcontainer/Dockerfile",
+      "type": "warpengine",
+      "action": "devImage",
+      "problemMatcher": []
+    },
+    {
+      "label": "play",
+      "detail": "Builds and plays the game in the Play panel (make web, WebAssembly)",
+      "type": "warpengine",
+      "action": "play",
+      "problemMatcher": []
+    }
+  ]
+}
